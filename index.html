@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Página web dinâmica para consulta de CEP com API ViaCEP, manipulação do DOM, Local Storage e otimização." />
+  <title>ConsultaCEP Inteligente</title>
+  <link rel="preload" href="css/styles.min.css" as="style" />
+  <link rel="stylesheet" href="css/styles.min.css" />
+  <script src="js/script.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#inicio" aria-label="Voltar para o início">Consulta<span>CEP</span></a>
+    <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="Navegação principal">
+      <a href="#consulta">Consulta</a>
+      <a href="#historico">Histórico</a>
+      <a href="#otimizacao">Otimização</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-content">
+        <span class="tag">Projeto de Desenvolvimento Front-End</span>
+        <h1 id="titulo-principal">ConsultaCEP Inteligente</h1>
+        <p>Uma página dinâmica que consulta endereços em tempo real, salva o histórico no navegador e aplica técnicas de otimização para melhorar a experiência do usuário.</p>
+        <a class="primary-link" href="#consulta">Começar consulta</a>
+      </div>
+      <img class="hero-image" src="assets/cep-ilustracao.webp" width="800" height="450" alt="Ilustração de consulta de CEP em uma página web" decoding="async" />
+    </section>
+
+    <section id="consulta" class="card consulta-card" aria-labelledby="consulta-titulo">
+      <div>
+        <span class="section-label">API ViaCEP</span>
+        <h2 id="consulta-titulo">Consultar endereço</h2>
+        <p>Digite um CEP brasileiro para buscar as informações de rua, bairro, cidade e estado.</p>
+      </div>
+
+      <form id="cepForm" class="form" autocomplete="off">
+        <label for="cepInput">CEP</label>
+        <div class="input-row">
+          <input id="cepInput" name="cep" type="text" inputmode="numeric" maxlength="9" placeholder="Ex.: 01001-000" aria-describedby="cepHelp" required />
+          <button type="submit">Consultar</button>
+        </div>
+        <small id="cepHelp">Use apenas números ou o formato 00000-000.</small>
+      </form>
+
+      <div class="action-row">
+        <button type="button" class="secondary" id="clearFormButton">Limpar formulário</button>
+        <button type="button" class="secondary" id="themeButton">Alternar tema</button>
+      </div>
+
+      <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+      <div id="resultContainer" class="result-container" aria-live="polite"></div>
+    </section>
+
+    <section id="historico" class="card" aria-labelledby="historico-titulo">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">Local Storage</span>
+          <h2 id="historico-titulo">Histórico de consultas</h2>
+          <p>As últimas consultas ficam salvas no navegador e aparecem novamente ao retornar à página.</p>
+        </div>
+        <button type="button" class="secondary danger" id="clearHistoryButton">Limpar histórico</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section id="otimizacao" class="optimization-grid" aria-labelledby="otimizacao-titulo">
+      <div class="card">
+        <span class="section-label">Performance</span>
+        <h2 id="otimizacao-titulo">Técnicas de otimização aplicadas</h2>
+        <ul class="check-list">
+          <li>Arquivos CSS e JavaScript minificados são carregados pela página.</li>
+          <li>O JavaScript usa <code>defer</code>, evitando bloqueio inicial do HTML.</li>
+          <li>Imagens locais foram exportadas em WebP, com tamanho reduzido.</li>
+          <li>As imagens abaixo utilizam lazy loading com IntersectionObserver.</li>
+          <li>Consultas repetidas podem ser recuperadas do Local Storage, reduzindo chamadas à API.</li>
+        </ul>
+      </div>
+      <figure class="card figure-card">
+        <img class="lazy-img" src="assets/placeholder.svg" data-src="assets/historico-otimizado.webp" loading="lazy" decoding="async" width="800" height="450" alt="Ilustração do histórico de consultas carregado sob demanda" />
+        <figcaption>Imagem otimizada carregada apenas quando a seção entra na tela.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Projeto acadêmico desenvolvido com HTML5, CSS3 e JavaScript.</p>
+  </footer>
+</body>
+</html>
